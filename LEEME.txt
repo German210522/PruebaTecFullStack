@@ -1,0 +1,124 @@
+==============================================================================
+ MANUAL DE INSTALACIÓN Y DESPLIEGUE - GESTIÓN DE TALENTO MVP (FULL STACK)
+==============================================================================
+
+GRACIAS POR DESCARGAR ESTE PROYECTO.
+Este sistema es una aplicación completa para la administración de personal, 
+que incluye Backend (API), Frontend (React), Base de Datos (MySQL) y 
+Sistema de Seguridad (Login con JWT).
+
+Siga estos pasos en orden para ejecutar el proyecto correctamente.
+
+------------------------------------------------------------------------------
+ 1. REQUISITOS PREVIOS (LO QUE NECESITA TENER INSTALADO)
+------------------------------------------------------------------------------
+Asegúrese de tener instalado en su computadora:
+1. Node.js (Versión 14 o superior).
+2. MySQL Server y MySQL Workbench (u otro gestor como XAMPP/phpMyAdmin).
+3. Git (Opcional, si descargó el código vía repositorio).
+
+------------------------------------------------------------------------------
+ 2. CONFIGURACIÓN DE LA BASE DE DATOS
+------------------------------------------------------------------------------
+1. Abra su gestor de base de datos (MySQL Workbench).
+2. Abra una nueva pestaña de consultas (Query).
+3. Copie y pegue el siguiente código SQL y ejecútelo (Rayo):
+
+   CREATE DATABASE IF NOT EXISTS TEST;
+   USE TEST;
+
+   -- Tabla de Colaboradores
+   CREATE TABLE IF NOT EXISTS colaborador (
+     idcolaborador INT AUTO_INCREMENT PRIMARY KEY,
+     nombre VARCHAR(100),
+     apellido VARCHAR(100),
+     direccion VARCHAR(255),
+     edad INT,
+     profesion VARCHAR(100),
+     estadocivil VARCHAR(50)
+   );
+
+   -- Tabla de Usuarios (Para el sistema de Login)
+   CREATE TABLE IF NOT EXISTS usuarios (
+     id INT AUTO_INCREMENT PRIMARY KEY,
+     username VARCHAR(50) NOT NULL UNIQUE,
+     password VARCHAR(100) NOT NULL
+   );
+
+   -- Usuario Administrador por defecto
+   -- Usuario: admin | Contraseña: 123456
+   INSERT INTO usuarios (username, password) VALUES ('admin', '123456');
+
+------------------------------------------------------------------------------
+ 3. CONFIGURACIÓN DEL BACKEND (SERVIDOR)
+------------------------------------------------------------------------------
+IMPORTANTE: El servidor necesita su contraseña real de MySQL para conectarse.
+
+1. Navegue a la carpeta del servidor (usualmente llamada "DATOSEMPLEADO.BE" o "backend").
+2. Abra el archivo "index.js" con un editor de texto (VS Code o Notepad).
+3. Busque la línea que dice: password: 'TU_CONTRASEÑA_AQUI'
+4. Reemplace 'TU_CONTRASEÑA_AQUI' por su contraseña real de MySQL (la que usa en Workbench).
+5. Guarde el archivo.
+
+INSTALACIÓN DE LIBRERÍAS:
+1. Abra una terminal (consola) dentro de esta carpeta del backend.
+2. Escriba el comando: 
+   npm install
+   (Esto descargará express, mysql2, cors, body-parser y jsonwebtoken).
+
+ENCENDER EL SERVIDOR:
+3. En la misma terminal, escriba:
+   node index.js
+4. Debería ver el mensaje: "🚀 Servidor SEGURO corriendo en puerto 3000" y "✅ Conectado a MySQL".
+
+--> NO CIERRE ESTA TERMINAL.
+
+------------------------------------------------------------------------------
+ 4. CONFIGURACIÓN DEL FRONTEND (CLIENTE WEB)
+------------------------------------------------------------------------------
+1. Navegue a la carpeta del frontend (donde está el proyecto React).
+2. Abra una NUEVA terminal dentro de esta carpeta.
+
+INSTALACIÓN DE LIBRERÍAS:
+3. Escriba el comando:
+   npm install
+   (Esto descargará React, Vite, TailwindCSS y Axios).
+
+ENCENDER LA APLICACIÓN:
+4. Escriba el comando:
+   npm run dev
+5. La terminal le mostrará una dirección, usualmente: http://localhost:5173
+
+------------------------------------------------------------------------------
+ 5. CÓMO USAR EL SISTEMA
+------------------------------------------------------------------------------
+1. Abra su navegador web (Chrome, Edge, Firefox).
+2. Ingrese a la dirección: http://localhost:5173
+
+INICIAR SESIÓN:
+El sistema está protegido. Utilice las siguientes credenciales:
+- Usuario:    admin
+- Contraseña: 123456
+
+CARACTERÍSTICAS A PROBAR:
+- Crear nuevo colaborador (Intente poner nombres falsos como "aaabbb" para probar el filtro de seguridad).
+- Editar y Eliminar (Verifique los tooltips al pasar el mouse).
+- Buscador (Busque por nombre, cargo o dirección).
+- Modo Oscuro (Click en el ícono de Luna/Sol).
+
+------------------------------------------------------------------------------
+ SOLUCIÓN DE PROBLEMAS COMUNES
+------------------------------------------------------------------------------
+* Error "Client does not support authentication protocol":
+  - Significa que su MySQL usa una encriptación nueva. Actualice el driver con "npm install mysql2" (ya incluido).
+
+* Error de Conexión (ECONNREFUSED):
+  - Verifique que MySQL esté encendido.
+  - Verifique que puso la contraseña correcta en el archivo "index.js" del backend.
+
+* Error "CORS":
+  - Asegúrese de haber instalado la librería cors en el backend (paso 3).
+
+==============================================================================
+ Desarrollado con Pasión y Código Limpio por Jz.Dev
+==============================================================================

@@ -1,0 +1,12 @@
+# Ignorar dependencias pesadas (se instalan con npm install)
+node_modules/
+/proyecto-talento/node_modules
+/DATOSEMPLEADO.BE/node_modules
+
+# Ignorar archivos de sistema
+.DS_Store
+dist/
+build/
+
+# Ignorar variables de entorno (por seguridad)
+.env
